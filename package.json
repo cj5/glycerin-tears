@@ -11,13 +11,14 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@nuxt/fonts": "^0.14.0",
+    "dayjs": "^1.11.11",
     "nuxt": "^3.10.3",
     "nuxt-gtag": "^2.0.6",
     "vue": "^3.4.19",
     "yarn": "^1.22.21"
   },
   "devDependencies": {
-    "dayjs": "^1.11.11",
     "sass": "^1.71.1"
   }
 }

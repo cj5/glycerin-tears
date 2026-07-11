@@ -2,12 +2,12 @@
   <section class="section-songs pt-2">
     <a id="songs" class="anchor"></a>
     <div class="container">
-      <h2 class="heading mt-4 mb-4">Song List</h2>
+      <h2 class="heading">Song List</h2>
     </div>
     <div class="section-wrap flex p-rel" ref="sectionWrapEl" style="overflow: hidden;">
-      <img src="/images/pages_d.png" class="desktop" alt="">
-      <img src="/images/pages_m.png" class="mobile" alt="">
-      <div class="songs-list p-abs w-100 h-100 mt-8">
+      <img src="/images/pages_d.webp" class="desktop" alt="">
+      <img src="/images/pages_m.webp" class="mobile" alt="">
+      <div class="songs-list p-abs w-100 h-100">
         <div class="container">
           <div class="pages-wrap p-rel">
             <div @scroll="onScroll" class="pages desktop flex w-100" ref="pagesDesktopEl">
@@ -37,13 +37,13 @@
       </div>
     </div> <!-- .section-wrap -->
     <div class="flex">
-      <img src="/images/performing-porch.jpg" alt="">
+      <img src="/images/gt-2.webp" loading="lazy" alt="">
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, onMounted, nextTick, toRaw } from 'vue'
 
 const leftPageSongs = ref([])
 const rightPageSongs = ref([])
@@ -57,46 +57,11 @@ const elScrollTop = ref(null)
 const elScrollHeight = ref(null)
 const elDifference = ref(null)
 
-const songs = [
-  'Crazy On You — Heart',
-  'Piece of My Heart — Janis Joplin',
-  'Ramble On — Led Zeppelin',
-  'Moondance — Van Morrison',
-  'Beast of Burden — The Rolling Stones',
-  'Born on the Bayou — Creedence Clearwater Revival',
-  'Landslide — Fleetwood Mac',
-  'No Sugar Tonight — The Guess Who',
-  'Dancing in the Moonlight — King Harvest',
-  'Brandy (You’re a Fine Girl) — Looking Glass',
-  'Stuck in the Middle With You — Stealers Wheel',
-  'What’s Going On — Marvin Gaye',
-  'Undun — The Guess Who',
-  'Sara — Fleetwood Mac',
-  'Rock Steady — Aretha Franklin',
-  'Green Onions — Booker T. & <span class="no-wrap">the M.G.’s</span>',
-  'My Love Is Alive — Gary Wright',
-  'Green-Eyed Lady — Sugarloaf',
-  'Rebel Rebel — David Bowie',
-  'The Chain — Fleetwood Mac',
-  'Feelin’ Stronger Every Day — Chicago',
-  'Miss You — The Rolling Stones',
-  'Long Train Runnin’ — The Doobie Brothers',
-  'Wild Night — Van Morrison',
-  'Evil Woman — Electric Light Orchestra',
-  'The Core — Eric Clapton',
-  'Lola — The Kinks',
-  'You’re No Good — Linda Ronstadt',
-  'New York — Cat Power',
-  'Whole Wide World — Wreckless Eric',
-  'Walk on the Wild Side — Lou Reed',
-  'Send Me a Postcard — Shocking Blue',
-  'Spooky — Classics IV',
-  'Season of the Witch — Donovan',
-  'Rumble — Link Wray',
-  'Rock On — David Essex',
-]
+const { data, pending, error, refresh, clear } = await useFetch('https://glycerintears-admin.chrisstack.co/wp-json/wp/v2/songs')
 
-const allSongs = structuredClone(songs)
+const songs = data.value[0].songs;
+const rawSongs = toRaw(songs)
+const allSongs = structuredClone(rawSongs)
 
 function onScroll() {
   if (window.innerWidth < 1050) {
@@ -140,6 +105,10 @@ onMounted(() => {
     onScroll()
   })
 
+  setTimeout(() => {
+    onScroll()
+  }, 1500)
+
   window.addEventListener('resize', () => {
     onScroll()
   })
@@ -147,7 +116,7 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-@import '/ui/styles/variables';
+@use '/ui/styles/variables' as *;
 
 .section-songs {
   background-color: $teal;
@@ -161,10 +130,20 @@ onMounted(() => {
   }
 }
 
+.heading {
+  margin: 40px 0;
+  @media #{$mxw-md} {
+    margin: 40px 0 20px;
+  }
+}
+
 .songs-list {
+  margin: 80px 0 0;
   top: 0;
   left: 0;
-
+  @media #{$mxw-xs} {
+    margin: 50px 0 0;
+  }
   ul {
     padding: 0 45px;
 
@@ -198,7 +177,7 @@ onMounted(() => {
   }
 
   li {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 500;
     line-height: 1.1;
     padding-bottom: 10px;
@@ -207,12 +186,16 @@ onMounted(() => {
       padding-bottom: 50px;
     }
 
-    @media #{$mxw-sm} {
-      font-size: 20px;
+    @media (max-width: 1050px) {
+      font-size: 24px;
     }
 
-    @media #{$mxw-xs} {
+    @media #{$mxw-md} {
       font-size: 18px;
+    }
+
+    @media #{$mxw-sm} {
+      font-size: 16px;
     }
   }
 }

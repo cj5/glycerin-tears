@@ -1,18 +1,18 @@
 <template>
-  <section class="section-shows pt-3 pb-12">
+  <section class="section-shows pt-3">
     <a id="shows" class="anchor"></a>
     <div class="container">
-      <h2 class="heading mt-4 mb-8">Upcoming Shows</h2>
+      <h2 class="heading">Upcoming Shows</h2>
       <div class="flex jcc">
         <div class="shows-wrap flex fdc">
 
           <div v-for="(show, index) in shows" class="show flex w-100" :key="index">
             <div class="wrap w-100">
-              <img :src="show.show_thumbnail.guid" alt="">
+              <img :src="show.show_thumbnail.guid" loading="lazy" alt="">
               <div class="copy-wrap flex jcsb w-100">
                 <div class="wrap-1 flex fdc jcc aifs mx-3 py-1">
                   <p class="date bold fz-26" v-html="dayjs(show.show_date).format('dddd, MMMM D')"></p>
-                  <p class="title italic fz-22">{{ show.title.rendered }}</p>
+                  <p class="title italic">{{ show.title.rendered }}</p>
                   <p class="time gray">
                     {{ formatTime(show.start_time) }} – {{ formatTime(show.end_time) }}
                   </p>
@@ -104,11 +104,22 @@ shows.value = removePastShows
 </script>
 
 <style lang="scss" scoped>
-@import '/ui/styles/variables';
+@use '/ui/styles/variables' as *;
 
 .section-shows {
   background-color: $cream;
   border-top: 4px solid $teal;
+  padding-bottom: 120px;
+  @media #{$mxw-md} {
+    padding-bottom: 80px;
+  }
+}
+
+.heading {
+  margin: 40px 0 80px;
+  @media #{$mxw-md} {
+    margin: 30px 0 50px;
+  }
 }
 
 .show {
@@ -119,7 +130,7 @@ shows.value = removePastShows
   overflow: hidden;
 
   @media #{$mxw-md} {
-    max-width: 300px;
+    max-width: 350px;
   }
 
   &:last-of-type {
@@ -141,7 +152,7 @@ shows.value = removePastShows
 
     @media #{$mxw-md} {
       width: 100%;
-      max-width: 300px;
+      max-width: 350px;
       border-right: none;
       border-bottom: 4px solid $teal;
     }
@@ -161,8 +172,13 @@ shows.value = removePastShows
     }
 
     .title {
+      font-size: 22px;
       margin: 5px 0;
       line-height: 1.1;
+      @media #{$mxw-md} {
+        font-size: 20px;
+        margin: 5px 0 15px;
+      }
     }
   }
 

@@ -86,8 +86,9 @@ onMounted(() => {
 </script>
 
 <style lang="scss">
-@import '/ui/styles/variables';
-@import '/ui/styles/mixins';
+@use 'sass:color';
+@use '/ui/styles/variables' as *;
+@use '/ui/styles/mixins' as *;
 
 header {
   position: fixed;
@@ -137,7 +138,7 @@ header {
       @include transition;
 
       &:hover {
-        color: darken($teal-dk, 10%);
+        color: color.adjust($teal-dk, $lightness: -10%);
       }
 
       @media (max-width: 1080px) {

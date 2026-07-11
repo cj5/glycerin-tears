@@ -1,8 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
-@import 'variables';
-@import 'mixins';
-@import 'utilities';
+@use 'sass:color';
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'utilities' as *;
 
 html,
 body {
@@ -72,7 +71,7 @@ button {
   cursor: pointer;
   @include transition;
   &:hover {
-    background-color: darken($teal, 10%);
+    background-color: color.adjust($teal, $lightness: -10%);
   }
 }
 

@@ -1,26 +1,10 @@
 <template>
-  <main>
-    <Header />
-    <Hero />
-    <Bio />
-    <Shows />
-    <Video />
-    <Songs />
-    <Contact />
-    <Footer />
-  </main>
+  <div>
+    <NuxtPage />
+  </div>
 </template>
 
 <script setup>
-import Header from './ui/sections/Header.vue'
-import Hero from './ui/sections/Hero.vue'
-import Bio from './ui/sections/Bio.vue'
-import Shows from './ui/sections/Shows.vue'
-import Video from './ui/sections/Video.vue'
-import Songs from './ui/sections/Songs.vue'
-import Contact from './ui/sections/Contact.vue'
-import Footer from './ui/sections/Footer.vue'
-
 useHead({
   title: 'Glycerin Tears | 70s Pop-Rock Cover Band',
   meta: [
@@ -49,7 +33,3 @@ useSeoMeta({
   // twitterCard: 'summary_large_image',
 })
 </script>
-
-<style lang="scss">
-@import './ui/styles/app.scss';
-</style>

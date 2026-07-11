@@ -2,7 +2,7 @@
   <section class="section-contact pt-3 pb-7">
     <a id="contact" class="anchor"></a>
     <div class="container">
-      <h2 class="heading mt-4 mb-5">Contact</h2>
+      <h2 class="heading">Contact</h2>
       <div class="form-wrap" style="max-width: 600px; margin: 0 auto;">
         <form action="https://formsubmit.co/glycerintearsband@gmail.com" method="POST">
           <!-- <form action="https://formsubmit.co/stac1221@gmail.com" method="POST"> -->
@@ -42,10 +42,17 @@
 </script>
 
 <style lang="scss" scoped>
-@import '/ui/styles/variables';
+@use '/ui/styles/variables' as *;
 
 .section-contact {
   background-color: $cream;
+}
+
+.heading {
+  margin: 40px 0 50px;
+  @media #{$mxw-md} {
+    margin: 40px 0 30px;
+  }
 }
 
 .col-2 {

@@ -14,8 +14,8 @@
 </template>
 
 <style lang="scss" scoped>
-@import '/ui/styles/variables';
-@import '/ui/styles/mixins';
+@use '/ui/styles/variables' as *;
+@use '/ui/styles/mixins' as *;
 
 .social {
   display: flex;

@@ -2,7 +2,7 @@
   <section class="hero flex header-fill">
     <div class="video-wrap p-rel flex w-100">
       <!-- <img src="/images/hero-placeholder.jpg" ref="heroPlaceholder" class="h-100" alt=""> -->
-      <video muted autoplay loop playsinline poster="/images/hero-placeholder.jpg" @loadeddata="onHeroVideoLoaded" ref="heroVideo" class="h-100">
+      <video muted autoplay loop playsinline poster="/images/hero-placeholder.jpg" fetchpriority="high" @loadeddata="onHeroVideoLoaded" ref="heroVideo" class="h-100">
         <source src="/images/hero-3.mp4" type="video/mp4" />
       </video>
       <!-- <video muted autoplay loop playsinline @loadeddata="onQualityHeroVideoLoaded" ref="qualityHeroVideo" class="h-100 hide">
@@ -83,7 +83,7 @@ function onMuteUnmute() {
 </script>
 
 <style lang="scss" scoped>
-@import '/ui/styles/variables';
+@use '/ui/styles/variables' as *;
 
 .hero {
   video {
