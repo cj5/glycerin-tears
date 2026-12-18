@@ -43,7 +43,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick, toRaw } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 
 const leftPageSongs = ref([])
 const rightPageSongs = ref([])
@@ -59,9 +59,50 @@ const elDifference = ref(null)
 
 const { data, pending, error, refresh, clear } = await useFetch('https://glycerintears-admin.chrisstack.co/wp-json/wp/v2/songs')
 
-const songs = data.value[0].songs;
-const rawSongs = toRaw(songs)
-const allSongs = structuredClone(rawSongs)
+const backupSongs = [
+  'Crazy On You — Heart',
+  'Piece of My Heart — Janis Joplin',
+  'Ramble On — Led Zeppelin',
+  'Got to be Real — Cheryl Lynn',
+  'Moondance — Van Morrison',
+  'Beast of Burden — The Rolling Stones',
+  'Born on the Bayou — Creedence Clearwater Revival',
+  'Landslide — Fleetwood Mac',
+  'No Sugar Tonight — The Guess Who',
+  'Dancing in the Moonlight — King Harvest',
+  'Brandy (You’re a Fine Girl) — Looking Glass',
+  'Stuck in the Middle With You — Stealers Wheel',
+  'What’s Going On — Marvin Gaye',
+  'Undun — The Guess Who',
+  'Sara — Fleetwood Mac',
+  'Rock Steady — Aretha Franklin',
+  'Green Onions — Booker T. & <span class="no-wrap">the M.G.’s</span>',
+  'My Love Is Alive — Gary Wright',
+  'Green-Eyed Lady — Sugarloaf',
+  'Rebel Rebel — David Bowie',
+  'The Chain — Fleetwood Mac',
+  'Feelin’ Stronger Every Day — Chicago',
+  'Miss You — The Rolling Stones',
+  'Rock and Roll — Led Zeppelin',
+  'Bitch — The Rolling Stones',
+  'Long Train Runnin’ — The Doobie Brothers',
+  'Wild Night — Van Morrison',
+  'Evil Woman — Electric Light Orchestra',
+  'The Core — Eric Clapton',
+  'Lola — The Kinks',
+  'You’re No Good — Linda Ronstadt',
+  'New York — Cat Power',
+  'Whole Wide World — Wreckless Eric',
+  'Walk on the Wild Side — Lou Reed',
+  'Send Me a Postcard — Shocking Blue',
+  'Spooky — Classics IV',
+  'Season of the Witch — Donovan',
+  'Rumble — Link Wray',
+  'Rock On — David Essex',
+]
+
+const songs = Array.isArray(data.value?.[0]?.songs) ? data.value[0].songs : backupSongs
+const allSongs = [...songs]
 
 function onScroll() {
   if (window.innerWidth < 1050) {
@@ -98,8 +139,9 @@ function onScroll() {
 }
 
 onMounted(() => {
-  leftPageSongs.value = songs.splice(0, Math.ceil(songs.length / 2))
-  rightPageSongs.value = songs
+  const half = Math.ceil(songs.length / 2)
+  leftPageSongs.value = songs.slice(0, half)
+  rightPageSongs.value = songs.slice(half)
 
   nextTick(() => {
     onScroll()

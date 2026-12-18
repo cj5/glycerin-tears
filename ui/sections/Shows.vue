@@ -6,7 +6,7 @@
       <div class="flex jcc">
         <div class="shows-wrap flex fdc">
 
-          <div v-for="(show, index) in shows" class="show flex w-100" :key="index">
+          <div v-for="(show, index) in shows" v-if="shows.length" class="show flex w-100" :key="index">
             <div class="wrap w-100">
               <img :src="show.show_thumbnail.guid" loading="lazy" alt="">
               <div class="copy-wrap flex jcsb w-100">
@@ -32,6 +32,7 @@
               </div>
             </div>
           </div>
+          <p v-else class="fz-22">{{ noShowsCopy }}</p>
 
         </div>
       </div>
@@ -91,7 +92,11 @@ function resizeMap(embed) {
 
 const { data, pending, error, refresh, clear } = await useFetch('https://glycerintears-admin.chrisstack.co/wp-json/wp/v2/show')
 
+const { data: copyData } = await useFetch('https://glycerintears-admin.chrisstack.co/wp-json/wp/v2/no_shows_copy')
+
 const shows = ref(data.value)
+
+const noShowsCopy = ref(copyData.value?.[0]?.no_shows_copy ?? 'Please check back soon.')
 
 shows.value.sort((a, b) => new Date(a.show_date) - new Date(b.show_date))
 
